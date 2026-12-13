@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kavachai-bot
+    env: python
+    plan: free
+    buildCommand: echo ok
+    startCommand: python3 bot.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
