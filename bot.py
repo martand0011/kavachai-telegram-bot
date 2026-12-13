@@ -9,18 +9,18 @@ TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 API = f"https://api.telegram.org/bot{TOKEN}"
 
 RULES = [
-    (r"block|freeze|suspend", "Account block ki dhamki", 22),
-    (r"otp|pin|cvv|password", "OTP/PIN maanga gaya", 25),
-    (r"kyc|verify immediately", "Fake KYC pressure", 18),
-    (r"digital arrest|cbi|police|arrest", "Fake officer / digital arrest", 28),
-    (r"upi|pay rs|transfer|fee", "Paise maange gaye", 18),
-    (r"https?://\S*\.(xyz|top|click|live|online)", "Suspicious link", 24),
-    (r"urgent|immediately|turant|abhi", "Urgency pressure", 14),
-    (r"lottery|winner|prize|kbc|processing fee", "Lottery/prize lalach", 35),
-    (r"registration fee|security deposit", "Fake job fee", 20),
-    (r"parcel|delivery fee|courier", "Parcel fee scam", 18),
-    (r"guaranteed return|double money", "Guaranteed return lalach", 22),
-    (r"do not disconnect|safe account", "Call control / safe account", 24),
+    (r"block|freeze|suspend", "खाता बंद करने की धमकी / Account block threat", 22),
+    (r"otp|pin|cvv|password", "OTP/PIN माँगा गया / OTP/PIN requested", 25),
+    (r"kyc|verify immediately", "फ़र्ज़ी KYC का दबाव / Fake KYC pressure", 18),
+    (r"digital arrest|cbi|police|arrest", "फ़र्ज़ी अधिकारी / डिजिटल अरेस्ट / Fake officer / digital arrest", 28),
+    (r"upi|pay rs|transfer|fee", "पैसे माँगे गए / Money requested", 18),
+    (r"https?://\S*\.(xyz|top|click|live|online)", "संदिग्ध लिंक / Suspicious link", 24),
+    (r"urgent|immediately|turant|abhi", "जल्दी का दबाव / Urgency pressure", 14),
+    (r"lottery|winner|prize|kbc|processing fee", "लॉटरी/इनाम का लालच / Lottery/prize temptation", 35),
+    (r"registration fee|security deposit", "फ़र्ज़ी नौकरी की फीस / Fake job fee", 20),
+    (r"parcel|delivery fee|courier", "पार्सल फीस घोटाला / Parcel fee scam", 18),
+    (r"guaranteed return|double money", "गारंटीड रिटर्न का लालच / Guaranteed return temptation", 22),
+    (r"do not disconnect|safe account", "कॉल नियंत्रण / सुरक्षित खाता / Call control / safe account", 24),
 ]
 
 def analyze(text):
@@ -56,12 +56,12 @@ def main():
                 if not chat or not text:
                     continue
                 if text.startswith("/start"):
-                    reply(chat, "🛡️ KavachAI me swagat hai! Welcome to KavachAI!\n\n🇮🇳 Suspicious message yahan paste/forward karo, main bataunga SCAM hai ya SAFE.\n🇬🇧 Paste/forward any suspicious message here, I will tell you if it is a SCAM or SAFE.")
+                    reply(chat, "🛡️ कवचAI में स्वागत है! Welcome to KavachAI!\n\n🇮🇳 संदिग्ध संदेश यहाँ पेस्ट/फॉरवर्ड करें, मैं बताऊँगा कि यह घोटाला है या सुरक्षित है।\n🇬🇧 Paste/forward any suspicious message here, I will tell you if it is a SCAM or SAFE.")
                     continue
                 score, flags, verdict = analyze(text)
-                reply(chat, f"{verdict} — Risk {score}%\n\n🚩 Red flags / Khatre ke nishan:\n" +
-                      ("\n".join("⚠️ " + f for f in flags) or "Koi bada red flag nahi / No major red flag") +
-                      "\n\n🇮🇳 Link pe click mat karo, OTP kisi ko mat do. Scam ho gaya ho to 1930 call karo.\n🇬🇧 Do not click the link, never share your OTP. If scammed, call 1930.")
+                reply(chat, f"{verdict} — Risk {score}%\n\n🚩 ख़तरे के निशान / Red flags:\n" +
+                      ("\n".join("⚠️ " + f for f in flags) or "कोई बड़ा ख़तरा नहीं / No major red flag") +
+                      "\n\n🇮🇳 लिंक पर क्लिक न करें, OTP किसी को न दें। घोटाला हो गया हो तो 1930 पर कॉल करें।\n🇬🇧 Do not click the link, never share your OTP. If scammed, call 1930.")
         except Exception as e:
             print("error", e); time.sleep(5)
 
