@@ -56,12 +56,12 @@ def main():
                 if not chat or not text:
                     continue
                 if text.startswith("/start"):
-                    reply(chat, "🛡️ KavachAI me swagat hai!\nSuspicious message yahan paste/forward karo, main bataunga SCAM hai ya SAFE.")
+                    reply(chat, "🛡️ KavachAI me swagat hai! Welcome to KavachAI!\n\n🇮🇳 Suspicious message yahan paste/forward karo, main bataunga SCAM hai ya SAFE.\n🇬🇧 Paste/forward any suspicious message here, I will tell you if it is a SCAM or SAFE.")
                     continue
                 score, flags, verdict = analyze(text)
-                reply(chat, f"{verdict} — Risk {score}%\n\nRed flags:\n" +
-                      ("\n".join("⚠️ " + f for f in flags) or "Koi bada red flag nahi") +
-                      "\n\nLink pe click mat karo, OTP kisi ko mat do.\nScam ho gaya ho to 1930 call karo.")
+                reply(chat, f"{verdict} — Risk {score}%\n\n🚩 Red flags / Khatre ke nishan:\n" +
+                      ("\n".join("⚠️ " + f for f in flags) or "Koi bada red flag nahi / No major red flag") +
+                      "\n\n🇮🇳 Link pe click mat karo, OTP kisi ko mat do. Scam ho gaya ho to 1930 call karo.\n🇬🇧 Do not click the link, never share your OTP. If scammed, call 1930.")
         except Exception as e:
             print("error", e); time.sleep(5)
 
